@@ -8,7 +8,7 @@ class MenuView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text("Menu")),
+      appBar: AppBar(title: const Text("Menu - 6451071008")),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

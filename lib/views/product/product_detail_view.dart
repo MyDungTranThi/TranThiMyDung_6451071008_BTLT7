@@ -12,7 +12,7 @@ class ProductDetailView extends StatelessWidget {
     final controller = ProductController();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Product Detail')),
+      appBar: AppBar(title: const Text('Product Detail - 6451071008')),
       body: FutureBuilder<Product>(
         future: controller.getProduct(),
         builder: (context, snapshot) {
