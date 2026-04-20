@@ -5,31 +5,75 @@ import '../models/product.dart';
 
 class ApiService {
   static Future<List<User>> fetchUsers() async {
-  final res = await http.get(
-    Uri.parse('https://jsonplaceholder.typicode.com/users'),
-    headers: {
-      'Accept': 'application/json',
-    },
-  );
+    final res = await http.get(
+      Uri.parse('https://jsonplaceholder.typicode.com/users'),
+    );
 
-  print(res.statusCode); // debug
-
-  if (res.statusCode == 200) {
-    final List data = json.decode(res.body);
+    final List data = jsonDecode(res.body);
     return data.map((e) => User.fromJson(e)).toList();
-  } else {
-    throw Exception('Failed to load users: ${res.statusCode}');
   }
-}
 
   static Future<Product> fetchProduct() async {
-    final res = await http.get(Uri.parse('https://fakestoreapi.com/products/1'));
+    final res = await http.get(
+      Uri.parse('https://fakestoreapi.com/products/1'),
+    );
 
-    if (res.statusCode == 200) {
-      final data = json.decode(res.body);
-      return Product.fromJson(data);
-    } else {
-      throw Exception('Failed to load product');
-    }
+    return Product.fromJson(jsonDecode(res.body));
+  }
+
+  static Future<Map<String, dynamic>> createPost(
+    String title,
+    String body,
+  ) async {
+    final res = await http.post(
+      Uri.parse('https://jsonplaceholder.typicode.com/posts'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'title': title,
+        'body': body,
+        'userId': 1,
+      }),
+    );
+
+    return jsonDecode(res.body);
+  }
+
+  static Future<User> updateUser(
+    int id,
+    String name,
+    String email,
+  ) async {
+    final res = await http.put(
+      Uri.parse('https://jsonplaceholder.typicode.com/users/$id'),
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode({
+        'name': name,
+        'email': email,
+      }),
+    );
+
+    return User.fromJson(jsonDecode(res.body));
+  }
+
+  static Future<bool> deleteUser(int id) async {
+    final res = await http.delete(
+      Uri.parse('https://jsonplaceholder.typicode.com/users/$id'),
+    );
+
+    return res.statusCode == 200;
+  }
+
+  static Future<List<User>> searchUsers(String keyword) async {
+    final users = await fetchUsers();
+
+    return users.where((user) {
+      return user.name.toLowerCase().contains(
+            keyword.toLowerCase(),
+          );
+    }).toList();
+  }
+
+  static Future<List<User>> refreshUsers() async {
+    return await fetchUsers();
   }
 }
